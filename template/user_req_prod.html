@@ -1,0 +1,72 @@
+{% extends "user_home.html" %}
+{% block content %}
+
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background contact">
+
+  <img src="/static/assets/img/hero-bg-user.jpeg" alt="" data-aos="fade-in">
+  
+    <div class="container">
+  
+        
+        <div class="col-lg-12">
+          <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
+              <div class="col-xl-3 col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="icon-box">
+                  <i class="bi bi-card-list"></i>
+                  <h3><a href="">Add requirements</a></h3>
+                </div>
+              </div>
+          </div>
+          <br><br>
+          <form method="post" class="php-email-form" enctype="multipart/form-data">
+              {% csrf_token %}
+            <div class="row gy-4">
+  
+              <div class="col-md-12">
+                <label for="">From date</label>
+                <input type="date" name="fromdate" class="form-control" placeholder="Product name" id = "from" required="">
+              </div>
+                <div class="col-md-12">
+                    <label for="">To date</label>
+                  <input type="date" name="todate" class="form-control" placeholder="Price / day" id = "to" required="">
+                </div>
+  
+              <div class="col-md-12 text-center">
+                <!-- <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div> -->
+                <button type="submit">Request</button>
+              </div>
+  
+            </div>
+          </form>
+        </div><!-- End Contact Form -->
+  
+    </div>
+  
+  </section><!-- /Hero Section -->
+  <script>
+    // Define the minimum date value (for example, today's date)
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+    const day = String(today.getDate()).padStart(2, '0');
+
+    const minDate = `${year}-${month}-${day}`;
+
+    // Get the date input element by its ID
+    const dateInput = document.getElementById('from');
+
+    // Set the min attribute using the formatted date
+    dateInput.setAttribute('min', minDate);
+
+    document.getElementById('from').addEventListener('change', function() 
+    {
+        var minDate = this.value;
+        document.getElementById('to').setAttribute('min', minDate);
+    });
+</script>
+
+{% endblock %}

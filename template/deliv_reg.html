@@ -1,0 +1,65 @@
+{% extends "index.html" %}
+{% block content %}
+
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background contact">
+
+  <img src="/static/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+  <div class="container">
+      <div class="col-lg-12">
+        <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-xl-3 col-md-4" data-aos="fade-up" data-aos-delay="500">
+              <div class="icon-box">
+                <i class="bi bi-card-list"></i>
+                <h3><a href="">Delivery boy registration</a></h3>
+              </div>
+            </div>
+        </div>
+        <br><br>
+        <form method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200" enctype="multipart/form-data">
+            {% csrf_token %}
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <input type="text" name="fname" class="form-control" placeholder="First name" required="">
+            </div>
+            <div class="col-md-6">
+              <input type="text" name="lname" class="form-control" placeholder="Last name" required="">
+            </div>
+            <div class="col-md-6">
+                <input type="email" name="email" class="form-control" placeholder="E-mail" required="">
+            </div>
+            <div class="col-md-6 ">
+                <input type="password" class="form-control" name="password" placeholder="Password" required="">
+            </div>
+            <div class="col-md-12">
+              <input type="number" name="phone" class="form-control" placeholder="Phone no" required="">
+            </div>
+            <div class="col-md-12">
+                <label for="">Proof</label>
+              <input type="file" name="proof" class="form-control" placeholder="Phone no" required="">
+            </div>
+            <div class="col-md-12">
+                <textarea class="form-control" name="address" rows="6" placeholder="Address" required=""></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your message has been sent. Thank you!</div>
+
+              <button type="submit">Register</button>
+            </div>
+
+          </div>
+        </form>
+      </div><!-- End Contact Form -->
+
+  </div>
+
+</section><!-- /Hero Section -->
+
+{% endblock %}
+

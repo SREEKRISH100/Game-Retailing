@@ -1,0 +1,64 @@
+{% extends "delivery_home.html" %}
+{% block content %}
+
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background contact">
+
+  <img src="/static/assets/img/hero-bg-user.jpeg" alt="" data-aos="fade-in">
+  
+    <div class="container">
+  
+        
+        <div class="col-lg-12">
+          <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
+              <div class="col-xl-3 col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="icon-box">
+                  <i class="bi bi-card-list"></i>
+                  <h3><a href="">Delivery boy profile</a></h3>
+                </div>
+              </div>
+          </div>
+          <br><br>
+          <form method="post" class="php-email-form" >
+              {% csrf_token %}
+            <div class="row gy-4">
+  
+              <div class="col-md-12">
+                <label for="">First name</label>
+                <input type="text" name="fname" value="{{data.first_name}}" class="form-control" placeholder="First name" required="">
+              </div>
+              <div class="col-md-12">
+                <label for="">Last name</label>
+                <input type="text" name="lname" value="{{data.last_name}}" class="form-control" placeholder="Last name" required="">
+              </div>
+              <div class="col-md-12">
+                <label for="">E-mail</label>
+                  <input type="email" name="email" value="{{data.email}}" class="form-control" placeholder="E-mail" required="" disabled>
+              </div>
+              <div class="col-md-12">
+                <label for="">Phone no</label>
+                <input type="number" name="phone" value="{{data.contact}}" class="form-control" placeholder="Phone no" required="">
+              </div>
+              <div class="col-md-12">
+                <label for="">Address</label>
+                  <textarea class="form-control" name="address" value="{{data.address}}" rows="6" placeholder="Address" required="">{{data.address}}</textarea>
+              </div>
+  
+              <div class="col-md-12 text-center">
+                <!-- <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div> -->
+                <button type="submit">Update</button>
+              </div>
+  
+            </div>
+          </form>
+        </div><!-- End Contact Form -->
+  
+    </div>
+  
+  </section><!-- /Hero Section -->
+  
+{% endblock %}
+
